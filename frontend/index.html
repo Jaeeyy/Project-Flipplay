@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay — Media Catalog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+    <nav class="navbar">
+        <a href="index.html" class="brand">FlipPlay</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link active">Catalog</a>
+            <a href="creator-studio.html" id="nav-creator-studio" class="nav-link hidden">Creator Studio</a>
+            <span id="nav-user-badge" class="user-badge hidden"></span>
+            <a href="login.html" id="nav-login" class="nav-link">Login</a>
+            <a href="register.html" id="nav-register" class="nav-link">Register</a>
+            <button type="button" id="nav-logout" class="btn btn-secondary btn-sm hidden">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>FlipPlay Media Catalog</h1>
+            <button type="button" id="refresh-media-btn" class="btn btn-secondary">Refresh</button>
+        </div>
+
+        <div id="catalog-status" class="status-banner"></div>
+        <div id="media-list" class="media-grid"></div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

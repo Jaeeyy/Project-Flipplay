@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Studio — FlipPlay</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="creator-studio">
+    <nav class="navbar">
+        <a href="index.html" class="brand">FlipPlay</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Catalog</a>
+            <a href="creator-studio.html" id="nav-creator-studio" class="nav-link active hidden">Creator Studio</a>
+            <span id="nav-user-badge" class="user-badge hidden"></span>
+            <a href="login.html" id="nav-login" class="nav-link">Login</a>
+            <a href="register.html" id="nav-register" class="nav-link">Register</a>
+            <button type="button" id="nav-logout" class="btn btn-secondary btn-sm hidden">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="studio-guard" class="status-banner"></div>
+
+        <section id="studio-content" class="hidden">
+            <div class="page-header">
+                <h1>Creator Studio</h1>
+            </div>
+
+            <div class="card" style="margin-bottom: 2rem;">
+                <h2 id="form-heading" style="margin-bottom: 1rem; font-size: 1.2rem;">Add New Media</h2>
+                <div id="studio-form-status" class="status-banner"></div>
+
+                <form id="media-form">
+                    <input type="hidden" id="media-id" value="">
+
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" name="title" class="form-control" required>
+                        <div id="error-title" class="error-text"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">Type</label>
+                        <input type="text" id="type" name="type" class="form-control" placeholder="e.g. Movie, Series, Music" required>
+                        <div id="error-type" class="error-text"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genre">Genre</label>
+                        <input type="text" id="genre" name="genre" class="form-control" placeholder="e.g. Action, Drama" required>
+                        <div id="error-genre" class="error-text"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="release_year">Release Year (Optional)</label>
+                        <input type="number" id="release_year" name="release_year" class="form-control" min="1900" max="2026">
+                        <div id="error-release_year" class="error-text"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="file">Cover Image (jpg, jpeg, png, webp, max 2MB)</label>
+                        <input type="file" id="file" name="file" class="form-control" accept="image/jpeg,image/png,image/webp">
+                        <div id="error-file" class="error-text"></div>
+                    </div>
+
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button type="submit" id="media-submit-btn" class="btn btn-primary">Save Media</button>
+                        <button type="button" id="media-cancel-btn" class="btn btn-secondary hidden">Cancel Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="page-header">
+                <h2 style="font-size: 1.25rem;">Manage Media</h2>
+            </div>
+            <div id="studio-list-status" class="status-banner"></div>
+            <div id="studio-media-list" class="media-grid"></div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
