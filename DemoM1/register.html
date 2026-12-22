@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — FlipPlay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="img/puncakkomedi.png" type="image/x-icon">
+</head>
+<body class="min-h-screen bg-[#080B10] text-slate-100">
+    <header class="border-b border-white/[0.08] bg-[#090909] px-5 py-4">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-600">
+                    <img src="img/puncakkomedi.png" alt="logo" class="h-6 w-6">
+                </div>
+                <span class="text-xl font-black">Flip<span class="text-cyan-500">Play</span></span>
+            </a>
+            <div class="flex items-center gap-3 text-sm">
+                <a href="index.html" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-white/5">Home</a>
+                <a href="login.html" class="rounded-lg border border-white/15 px-4 py-2 font-semibold text-white hover:bg-white/5">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="mx-auto mt-12 max-w-md px-4">
+        <div class="rounded-2xl border border-white/10 bg-[#11151E] p-6 shadow-2xl">
+            <h1 class="mb-5 text-2xl font-bold">Daftar Akun FlipPlay</h1>
+            <div id="register-status" class="mb-4 hidden rounded-xl border px-4 py-3 text-sm"></div>
+
+            <form id="register-form" class="space-y-4">
+                <div>
+                    <label for="name" class="mb-1.5 block text-sm text-slate-300">Nama</label>
+                    <input type="text" id="name" name="name" required class="w-full rounded-xl border border-white/10 bg-[#080B10] px-4 py-2.5 text-white outline-none focus:border-cyan-400">
+                    <p id="error-name" class="error-text mt-1 text-xs text-red-400"></p>
+                </div>
+
+                <div>
+                    <label for="email" class="mb-1.5 block text-sm text-slate-300">Email</label>
+                    <input type="email" id="email" name="email" required class="w-full rounded-xl border border-white/10 bg-[#080B10] px-4 py-2.5 text-white outline-none focus:border-cyan-400">
+                    <p id="error-email" class="error-text mt-1 text-xs text-red-400"></p>
+                </div>
+
+                <div>
+                    <label for="password" class="mb-1.5 block text-sm text-slate-300">Password</label>
+                    <input type="password" id="password" name="password" required class="w-full rounded-xl border border-white/10 bg-[#080B10] px-4 py-2.5 text-white outline-none focus:border-cyan-400">
+                    <p id="error-password" class="error-text mt-1 text-xs text-red-400"></p>
+                </div>
+
+                <div>
+                    <label for="role" class="mb-1.5 block text-sm text-slate-300">Role</label>
+                    <select id="role" name="role" class="w-full rounded-xl border border-white/10 bg-[#080B10] px-4 py-2.5 text-white outline-none focus:border-cyan-400">
+                        <option value="user" selected>User</option>
+                        <option value="creator">Creator</option>
+                    </select>
+                    <p id="error-role" class="error-text mt-1 text-xs text-red-400"></p>
+                </div>
+
+                <button type="submit" id="register-submit-btn" class="w-full rounded-xl bg-cyan-600 py-2.5 font-semibold text-white transition hover:bg-cyan-500 disabled:opacity-50">
+                    Register
+                </button>
+            </form>
+
+            <p class="mt-4 text-center text-sm text-slate-400">
+                Sudah punya akun? <a href="login.html" class="text-cyan-400 hover:underline">Login di sini</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.querySelector('#register-form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            clearFieldErrors();
+            const statusEl = document.querySelector('#register-status');
+            const submitBtn = document.querySelector('#register-submit-btn');
+            setStatus(statusEl, 'loading', 'Mendaftarkan akun...');
+            submitBtn.disabled = true;
+
+            const formData = new FormData(event.target);
+            try {
+                const response = await fetch(`${API_BASE_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify({
+                        name: formData.get('name'),
+                        email: formData.get('email'),
+                        password: formData.get('password'),
+                        role: formData.get('role') || 'user',
+                    }),
+                });
+                const result = await response.json();
+
+                if (response.status === 422) {
+                    displayValidationErrors(result.errors);
+                    setStatus(statusEl, 'error', 'Periksa kembali input Anda.');
+                    return;
+                }
+                if (!response.ok) {
+                    setStatus(statusEl, 'error', result.message || 'Registrasi gagal.');
+                    return;
+                }
+
+                setStatus(statusEl, 'success', 'Registrasi berhasil! Mengalihkan ke login...');
+                setTimeout(() => { window.location.href = 'login.html'; }, 800);
+            } catch {
+                setStatus(statusEl, 'error', 'Gagal terhubung ke server.');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

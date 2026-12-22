@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — FlipPlay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="img/puncakkomedi.png" type="image/x-icon">
+</head>
+<body class="min-h-screen bg-[#080B10] text-slate-100">
+    <header class="border-b border-white/[0.08] bg-[#090909] px-5 py-4">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-600">
+                    <img src="img/puncakkomedi.png" alt="logo" class="h-6 w-6">
+                </div>
+                <span class="text-xl font-black">Flip<span class="text-cyan-500">Play</span></span>
+            </a>
+            <div class="flex items-center gap-3 text-sm">
+                <a href="index.html" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-white/5">Home</a>
+                <a href="register.html" class="rounded-lg bg-cyan-600 px-4 py-2 font-semibold text-white hover:bg-cyan-500">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="mx-auto mt-14 max-w-md px-4">
+        <div class="rounded-2xl border border-white/10 bg-[#11151E] p-6 shadow-2xl">
+            <h1 class="mb-5 text-2xl font-bold">Login ke FlipPlay</h1>
+            <div id="login-status" class="mb-4 hidden rounded-xl border px-4 py-3 text-sm"></div>
+
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="email" class="mb-1.5 block text-sm text-slate-300">Email</label>
+                    <input type="email" id="email" name="email" required class="w-full rounded-xl border border-white/10 bg-[#080B10] px-4 py-2.5 text-white outline-none focus:border-cyan-400">
+                    <p id="error-email" class="error-text mt-1 text-xs text-red-400"></p>
+                </div>
+
+                <div>
+                    <label for="password" class="mb-1.5 block text-sm text-slate-300">Password</label>
+                    <input type="password" id="password" name="password" required class="w-full rounded-xl border border-white/10 bg-[#080B10] px-4 py-2.5 text-white outline-none focus:border-cyan-400">
+                    <p id="error-password" class="error-text mt-1 text-xs text-red-400"></p>
+                </div>
+
+                <button type="submit" id="login-submit-btn" class="w-full rounded-xl bg-cyan-600 py-2.5 font-semibold text-white transition hover:bg-cyan-500 disabled:opacity-50">
+                    Login
+                </button>
+            </form>
+
+            <p class="mt-4 text-center text-sm text-slate-400">
+                Belum punya akun? <a href="register.html" class="text-cyan-400 hover:underline">Register di sini</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.querySelector('#login-form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            clearFieldErrors();
+            const statusEl = document.querySelector('#login-status');
+            const submitBtn = document.querySelector('#login-submit-btn');
+            setStatus(statusEl, 'loading', 'Sedang login...');
+            submitBtn.disabled = true;
+
+            const formData = new FormData(event.target);
+            try {
+                const response = await fetch(`${API_BASE_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify({
+                        email: formData.get('email'),
+                        password: formData.get('password'),
+                    }),
+                });
+                const result = await response.json();
+
+                if (response.status === 422) {
+                    displayValidationErrors(result.errors);
+                    setStatus(statusEl, 'error', 'Periksa kembali input Anda.');
+                    return;
+                }
+                if (response.status === 401) {
+                    setStatus(statusEl, 'error', result.message || 'Email atau password salah.');
+                    return;
+                }
+                if (!response.ok) {
+                    setStatus(statusEl, 'error', result.message || 'Login gagal.');
+                    return;
+                }
+
+                saveAuth(result.token, result.user);
+                setStatus(statusEl, 'success', 'Login berhasil! Mengalihkan...');
+                window.location.href = 'index.html';
+            } catch {
+                setStatus(statusEl, 'error', 'Gagal terhubung ke server.');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

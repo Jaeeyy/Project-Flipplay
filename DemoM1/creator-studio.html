@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Studio — FlipPlay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="img/puncakkomedi.png" type="image/x-icon">
+</head>
+<body class="min-h-screen bg-[#080B10] text-slate-100">
+    <header class="border-b border-white/[0.08] bg-[#090909] px-5 py-4">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-600">
+                    <img src="img/puncakkomedi.png" alt="logo" class="h-6 w-6">
+                </div>
+                <span class="text-xl font-black">Flip<span class="text-cyan-500">Play</span></span>
+            </a>
+            <div class="flex items-center gap-3 text-sm">
+                <a href="index.html" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-white/5">Home</a>
+                <a href="creator-studio.html" id="nav-creator-studio" class="hidden rounded-lg bg-cyan-600/20 px-3 py-2 font-semibold text-cyan-300">Creator Studio</a>
+                <span id="nav-user-badge" class="hidden rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-300"></span>
+                <a href="login.html" id="nav-login" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-white/5">Login</a>
+                <a href="register.html" id="nav-register" class="rounded-lg bg-cyan-600 px-3 py-2 font-semibold text-white">Register</a>
+                <button type="button" id="nav-logout" class="hidden rounded-lg border border-white/15 px-3 py-2 text-slate-300 hover:bg-white/5">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-8">
+        <div id="studio-guard" class="hidden rounded-xl border px-4 py-3 text-sm"></div>
+
+        <section id="studio-content" class="hidden space-y-8">
+            <div class="rounded-2xl border border-white/10 bg-[#11151E] p-6">
+                <h1 id="form-heading" class="mb-4 text-xl font-bold">Tambah Media Baru</h1>
+                <div id="studio-form-status" class="mb-4 hidden rounded-xl border px-4 py-3 text-sm"></div>
+
+                <form id="media-form" class="grid gap-4 sm:grid-cols-2">
+                    <input type="hidden" id="media-id" value="">
+
+                    <div>
+                        <label for="title" class="mb-1.5 block text-sm text-slate-300">Title</label>
+                        <input type="text" id="title" name="title" required class="w-full rounded-xl border border-white/10 bg-[#080B10] px-4 py-2.5 text-white outline-none focus:border-cyan-400">
+                        <p id="error-title" class="error-text mt-1 text-xs text-red-400"></p>
+                    </div>
+
+                    <div>
+                        <label for="type" class="mb-1.5 block text-sm text-slate-300">Type</label>
+                        <input type="text" id="type" name="type" placeholder="Movie, Series, Anime" required class="w-full rounded-xl border border-white/10 bg-[#080B10] px-4 py-2.5 text-white outline-none focus:border-cyan-400">
+                        <p id="error-type" class="error-text mt-1 text-xs text-red-400"></p>
+                    </div>
+
+                    <div>
+                        <label for="genre" class="mb-1.5 block text-sm text-slate-300">Genre</label>
+                        <input type="text" id="genre" name="genre" placeholder="Action, Comedy" required class="w-full rounded-xl border border-white/10 bg-[#080B10] px-4 py-2.5 text-white outline-none focus:border-cyan-400">
+                        <p id="error-genre" class="error-text mt-1 text-xs text-red-400"></p>
+                    </div>
+
+                    <div>
+                        <label for="release_year" class="mb-1.5 block text-sm text-slate-300">Release Year (Opsional)</label>
+                        <input type="number" id="release_year" name="release_year" min="1900" max="2026" class="w-full rounded-xl border border-white/10 bg-[#080B10] px-4 py-2.5 text-white outline-none focus:border-cyan-400">
+                        <p id="error-release_year" class="error-text mt-1 text-xs text-red-400"></p>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="file" class="mb-1.5 block text-sm text-slate-300">Cover Image (jpg, jpeg, png, webp, max 2MB)</label>
+                        <input type="file" id="file" name="file" accept="image/jpeg,image/png,image/webp" class="w-full rounded-xl border border-white/10 bg-[#080B10] px-4 py-2 text-sm text-slate-300">
+                        <div id="file-preview-wrapper" class="mt-3 hidden items-start gap-3">
+                            <img id="file-preview" src="" alt="Preview" class="h-40 w-28 rounded-lg border border-white/10 object-cover">
+                            <button type="button" id="remove-file-btn" class="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-300 hover:bg-red-500/20">
+                                Hapus Gambar
+                            </button>
+                        </div>
+                        <p id="error-file" class="error-text mt-1 text-xs text-red-400"></p>
+                    </div>
+
+                    <div class="flex gap-3 sm:col-span-2">
+                        <button type="submit" id="media-submit-btn" class="rounded-xl bg-cyan-600 px-6 py-2.5 font-semibold text-white hover:bg-cyan-500 disabled:opacity-50">
+                            Simpan Media
+                        </button>
+                        <button type="button" id="media-cancel-btn" class="hidden rounded-xl border border-white/15 px-5 py-2.5 text-sm text-slate-300 hover:bg-white/5">
+                            Batal Edit
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div>
+                <h2 class="mb-4 text-xl font-bold">Kelola Media</h2>
+                <div id="studio-list-status" class="mb-4 hidden rounded-xl border px-4 py-3 text-sm"></div>
+                <div id="studio-media-list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = getToken();
+            const user = getUser();
+            const guardEl = document.querySelector('#studio-guard');
+            const contentEl = document.querySelector('#studio-content');
+
+            if (!token || !user) {
+                setStatus(guardEl, 'error', 'Akses ditolak. Silakan login terlebih dahulu.');
+                return;
+            }
+            if (user.role !== 'creator') {
+                setStatus(guardEl, 'error', 'Akses ditolak. Creator Studio hanya untuk pengguna dengan role creator.');
+                return;
+            }
+
+            hideStatus(guardEl);
+            contentEl.classList.remove('hidden');
+
+            const form = document.querySelector('#media-form');
+            const formStatusEl = document.querySelector('#studio-form-status');
+            const submitBtn = document.querySelector('#media-submit-btn');
+            const cancelBtn = document.querySelector('#media-cancel-btn');
+            const formHeading = document.querySelector('#form-heading');
+            const mediaIdInput = document.querySelector('#media-id');
+            const listEl = document.querySelector('#studio-media-list');
+            const listStatusEl = document.querySelector('#studio-list-status');
+
+            function clearFilePreview() {
+                const fileInput = document.querySelector('#file');
+                const wrapper = document.querySelector('#file-preview-wrapper');
+                const preview = document.querySelector('#file-preview');
+                if (fileInput) fileInput.value = '';
+                if (preview) preview.src = '';
+                if (wrapper) {
+                    wrapper.classList.add('hidden');
+                    wrapper.classList.remove('flex');
+                }
+            }
+
+            function resetFormMode() {
+                form.reset();
+                mediaIdInput.value = '';
+                formHeading.textContent = 'Tambah Media Baru';
+                submitBtn.textContent = 'Simpan Media';
+                cancelBtn.classList.add('hidden');
+                clearFilePreview();
+                clearFieldErrors();
+            }
+
+            document.querySelector('#file')?.addEventListener('change', (e) => {
+                const wrapper = document.querySelector('#file-preview-wrapper');
+                const preview = document.querySelector('#file-preview');
+                const file = e.target.files?.[0];
+                if (file && preview && wrapper) {
+                    preview.src = URL.createObjectURL(file);
+                    wrapper.classList.remove('hidden');
+                    wrapper.classList.add('flex');
+                } else {
+                    clearFilePreview();
+                }
+            });
+
+            document.querySelector('#remove-file-btn')?.addEventListener('click', clearFilePreview);
+
+            function startEdit(media) {
+                clearFieldErrors();
+                hideStatus(formStatusEl);
+                mediaIdInput.value = media.id;
+                document.querySelector('#title').value = media.title || '';
+                document.querySelector('#type').value = media.type || '';
+                document.querySelector('#genre').value = media.genre || '';
+                document.querySelector('#release_year').value = media.release_year || '';
+                formHeading.textContent = `Edit Media #${media.id}`;
+                submitBtn.textContent = 'Update Media';
+                cancelBtn.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            async function deleteMedia(id) {
+                setStatus(listStatusEl, 'loading', 'Menghapus media...');
+                try {
+                    const response = await fetch(`${API_BASE_URL}/media/${id}`, {
+                        method: 'DELETE',
+                        headers: { Accept: 'application/json', Authorization: `Bearer ${getToken()}` },
+                    });
+                    if (!response.ok) {
+                        setStatus(listStatusEl, 'error', 'Gagal menghapus media.');
+                        return;
+                    }
+                    await reloadList();
+                } catch {
+                    setStatus(listStatusEl, 'error', 'Gagal terhubung ke server.');
+                }
+            }
+
+            function reloadList() {
+                return loadFlipPlayMedia(listEl, listStatusEl, {
+                    isStudio: true,
+                    onEdit: startEdit,
+                    onDelete: deleteMedia,
+                });
+            }
+
+            cancelBtn.addEventListener('click', resetFormMode);
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                clearFieldErrors();
+
+                const editId = mediaIdInput.value;
+                const isEdit = Boolean(editId);
+                const formData = new FormData(form);
+                const fileInput = document.querySelector('#file');
+                if (fileInput && fileInput.files.length === 0) {
+                    formData.delete('file');
+                }
+                if (isEdit) {
+                    formData.append('_method', 'PATCH');
+                }
+
+                setStatus(formStatusEl, 'loading', isEdit ? 'Memperbarui media...' : 'Mengunggah media...');
+                submitBtn.disabled = true;
+
+                try {
+                    const url = isEdit ? `${API_BASE_URL}/media/${editId}` : `${API_BASE_URL}/media`;
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { Accept: 'application/json', Authorization: `Bearer ${getToken()}` },
+                        body: formData,
+                    });
+
+                    if (response.status === 401 || response.status === 403) {
+                        setStatus(formStatusEl, 'error', 'Sesi berakhir atau tidak memiliki akses creator.');
+                        return;
+                    }
+
+                    const result = await response.json();
+                    if (response.status === 422) {
+                        displayValidationErrors(result.errors);
+                        setStatus(formStatusEl, 'error', 'Periksa kembali input Anda.');
+                        return;
+                    }
+                    if (!response.ok) {
+                        setStatus(formStatusEl, 'error', result.message || 'Gagal menyimpan media.');
+                        return;
+                    }
+
+                    resetFormMode();
+                    setStatus(formStatusEl, 'success', isEdit ? 'Media berhasil diperbarui!' : 'Media berhasil diunggah!');
+                    await reloadList();
+                } catch {
+                    setStatus(formStatusEl, 'error', 'Gagal terhubung ke server.');
+                } finally {
+                    submitBtn.disabled = false;
+                }
+            });
+
+            reloadList();
+        });
+    </script>
+</body>
+</html>

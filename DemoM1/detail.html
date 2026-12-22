@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Media — FlipPlay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="img/puncakkomedi.png" type="image/x-icon">
+</head>
+<body class="min-h-screen bg-[#080B10] text-slate-100">
+    <header class="border-b border-white/[0.08] bg-[#090909] px-5 py-4">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-600">
+                    <img src="img/puncakkomedi.png" alt="logo" class="h-6 w-6">
+                </div>
+                <span class="text-xl font-black">Flip<span class="text-cyan-500">Play</span></span>
+            </a>
+            <div class="flex items-center gap-3 text-sm">
+                <a href="index.html" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-white/5">← Kembali ke Catalog</a>
+                <a href="creator-studio.html" id="nav-creator-studio" class="hidden rounded-lg bg-cyan-600/20 px-3 py-2 font-semibold text-cyan-300">Creator Studio</a>
+                <span id="nav-user-badge" class="hidden rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-300"></span>
+                <a href="login.html" id="nav-login" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-white/5">Login</a>
+                <a href="register.html" id="nav-register" class="rounded-lg bg-cyan-600 px-3 py-2 font-semibold text-white">Register</a>
+                <button type="button" id="nav-logout" class="hidden rounded-lg border border-white/15 px-3 py-2 text-slate-300 hover:bg-white/5">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div id="detail-status" class="mx-auto mt-8 max-w-6xl hidden rounded-xl border px-4 py-3 text-sm"></div>
+
+        <div id="detail-content" class="hidden">
+            <!-- Hero Banner -->
+            <section class="relative h-[320px] w-full overflow-hidden bg-[#0B0E14]">
+                <img id="hero-bg" src="" alt="" class="h-full w-full object-cover blur-xl opacity-35 scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#080B10] via-[#080B10]/50 to-transparent"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-end pb-10 px-4 text-center">
+                    <h1 id="hero-title" class="text-4xl font-black tracking-tight text-white sm:text-5xl"></h1>
+                    <div class="mt-5 flex gap-3">
+                        <button type="button" id="watch-now-btn" class="rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-black hover:bg-slate-200">
+                            ▶ Watch Now
+                        </button>
+                        <a id="trailer-btn" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/20 bg-black/50 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10">
+                            🎬 Trailer
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Overview & Info -->
+            <section class="mx-auto max-w-6xl px-4 py-10">
+                <div class="grid gap-8 lg:grid-cols-[220px_1fr_280px]">
+                    <div>
+                        <img id="detail-poster" src="" alt="" class="w-full rounded-xl border border-white/10 object-cover shadow-2xl">
+                    </div>
+
+                    <div>
+                        <h2 id="detail-title" class="text-2xl font-bold text-white"></h2>
+                        <p id="detail-synopsis" class="mt-4 leading-7 text-slate-300"></p>
+                    </div>
+
+                    <aside class="h-fit rounded-xl border border-white/10 bg-[#11151E] p-5 space-y-4 text-sm">
+                        <div class="flex justify-between border-b border-white/10 pb-3">
+                            <span class="text-slate-400">Format / Type</span>
+                            <span id="info-type" class="font-semibold text-white"></span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/10 pb-3">
+                            <span class="text-slate-400">Genre</span>
+                            <span id="info-genre" class="font-semibold text-white"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Release Year</span>
+                            <span id="info-year" class="font-semibold text-white"></span>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const statusEl = document.querySelector('#detail-status');
+            const contentEl = document.querySelector('#detail-content');
+
+            if (!id) {
+                setStatus(statusEl, 'error', 'ID media tidak ditemukan.');
+                return;
+            }
+
+            setStatus(statusEl, 'loading', 'Memuat detail media...');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/media/${id}`, {
+                    headers: { Accept: 'application/json' },
+                });
+
+                if (!response.ok) {
+                    setStatus(statusEl, 'error', 'Media tidak ditemukan.');
+                    return;
+                }
+
+                const result = await response.json();
+                const media = result.data || result;
+
+                hideStatus(statusEl);
+                contentEl.classList.remove('hidden');
+
+                document.title = `${media.title} — FlipPlay`;
+                document.querySelector('#hero-title').textContent = media.title;
+                document.querySelector('#detail-title').textContent = media.title;
+                document.querySelector('#trailer-btn').href =
+                    `https://www.youtube.com/results?search_query=${encodeURIComponent(media.title + ' trailer')}`;
+                document.querySelector('#watch-now-btn').addEventListener('click', () => {
+                    alert(`Memutar "${media.title}"...`);
+                });
+                const synopsisEl = document.querySelector('#detail-synopsis');
+                synopsisEl.textContent = 'Memuat sinopsis...';
+
+                // Ambil sinopsis asli otomatis dari Kitsu API berdasarkan judul
+                try {
+                    const kitsuRes = await fetch(
+                        `https://kitsu.io/api/edge/anime?filter[text]=${encodeURIComponent(media.title)}&page[limit]=5`
+                    );
+                    const kitsuData = kitsuRes.ok ? await kitsuRes.json() : null;
+                    const kitsuEntry = kitsuData?.data?.find((d) => d.attributes?.coverImage) || kitsuData?.data?.[0];
+                    const kitsuItem = kitsuEntry?.attributes;
+                    const synopsis = kitsuItem?.synopsis;
+                    const kitsuCover = kitsuItem?.coverImage?.original || kitsuItem?.coverImage?.large;
+                    if (kitsuItem?.youtubeVideoId) {
+                        document.querySelector('#trailer-btn').href =
+                            `https://www.youtube.com/watch?v=${kitsuItem.youtubeVideoId}`;
+                    }
+                    synopsisEl.textContent = synopsis || (
+                        `${media.title} adalah tayangan ${media.type} bergenre ${media.genre}` +
+                        (media.release_year ? ` yang dirilis pada tahun ${media.release_year}.` : '.') +
+                        ' Tersedia secara eksklusif di FlipPlay Creator Catalog.'
+                    );
+                } catch {
+                    synopsisEl.textContent =
+                        `${media.title} adalah tayangan ${media.type} bergenre ${media.genre}` +
+                        (media.release_year ? ` yang dirilis pada tahun ${media.release_year}.` : '.') +
+                        ' Tersedia secara eksklusif di FlipPlay Creator Catalog.';
+                }
+
+                document.querySelector('#info-type').textContent = media.type || '-';
+                document.querySelector('#info-genre').textContent = media.genre || '-';
+                document.querySelector('#info-year').textContent = media.release_year || '-';
+
+                const imgUrl = media.file_url || 'img/puncakkomedi.png';
+                document.querySelector('#hero-bg').src = imgUrl;
+                document.querySelector('#detail-poster').src = imgUrl;
+                document.querySelector('#detail-poster').alt = media.title;
+            } catch {
+                setStatus(statusEl, 'error', 'Gagal memuat detail media dari server.');
+            }
+        });
+    </script>
+</body>
+</html>
