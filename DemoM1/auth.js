@@ -104,7 +104,6 @@ async function handleLogout() {
                 },
             });
         } catch {
-            // Tetap hapus token lokal meskipun jaringan gagal
         }
     }
     clearAuth();

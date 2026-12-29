@@ -13,6 +13,7 @@ class MediaFactory extends Factory
             'type' => fake()->randomElement(['Anime', 'Movie', 'Series']),
             'genre' => fake()->randomElement(['Action', 'Romance', 'Comedy', 'Fantasy', 'Drama']),
             'release_year' => fake()->numberBetween(1990, 2026),
+            'synopsis' => fake()->paragraph(2),
         ];
     }
 }
